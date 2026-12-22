@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#140f33">
+<meta name="description" content="喵喵叠叠乐：一只会盯着你、会眨眼、会弹跳的小猫，和一场点击哪里就落在哪里的治愈系俄罗斯方块。">
+<title>喵喵叠叠乐 · 猫咪俄罗斯方块</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- 夜空背景 -->
+<div class="sky" aria-hidden="true">
+  <div class="aurora aurora-a"></div>
+  <div class="aurora aurora-b"></div>
+  <div class="aurora aurora-c"></div>
+  <div class="moon"></div>
+  <div class="stars" id="stars"></div>
+  <div class="hills"></div>
+</div>
+
+<!-- 游戏画布：所有方块都在这里绘制 -->
+<canvas id="game" aria-label="方块落下的游戏画面"></canvas>
+
+<!-- 顶部 HUD -->
+<header class="hud">
+  <div class="brand">
+    <span class="brand-badge" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="30" height="30" aria-hidden="true">
+        <ellipse cx="24" cy="31" rx="12.5" ry="10.5" fill="#fff7ef"/>
+        <ellipse cx="10.5" cy="21.5" rx="5.2" ry="6.6" fill="#fff7ef" transform="rotate(-28 10.5 21.5)"/>
+        <ellipse cx="18.6" cy="12.4" rx="5.2" ry="6.8" fill="#fff7ef" transform="rotate(-8 18.6 12.4)"/>
+        <ellipse cx="29.4" cy="12.4" rx="5.2" ry="6.8" fill="#fff7ef" transform="rotate(8 29.4 12.4)"/>
+        <ellipse cx="37.5" cy="21.5" rx="5.2" ry="6.6" fill="#fff7ef" transform="rotate(28 37.5 21.5)"/>
+        <ellipse cx="24" cy="31.5" rx="6.3" ry="5.1" fill="#ffc2d8"/>
+      </svg>
+    </span>
+    <div class="brand-text">
+      <h1>喵喵叠叠乐</h1>
+      <p class="sub">猫咪俄罗斯方块 · 让每一块都找到位置</p>
+    </div>
+  </div>
+
+  <div class="hud-right">
+    <div class="stat" id="linesStat" title="已经消除的整行数量">
+      <span class="stat-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#ffe7a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.6l2.3 4.9 5.3.7-3.9 3.7.98 5.3L12 15.9l-4.68 2.4.98-5.3-3.9-3.7 5.3-.7L12 3.6z"/></svg>
+      </span>
+      <span class="stat-label">已消除<small>LINES</small></span>
+      <span class="stat-value"><b id="linesCount">0</b><i>行</i></span>
+    </div>
+    <div class="stat stat-best" title="本机最高纪录">
+      <span class="stat-label">最佳<small>BEST</small></span>
+      <span class="stat-value"><b id="bestCount">0</b><i>行</i></span>
+    </div>
+    <button id="restartBtn" class="btn-restart" type="button" title="清空所有方块，重新开始 (R)">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.35-5.66"/><path d="M20 4.2v5h-5"/></svg>
+      <span>清空重玩</span>
+    </button>
+  </div>
+</header>
+
+<!-- 引导条：第一次点击后淡出 -->
+<div class="intro" id="intro" aria-hidden="true">
+  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#ffe7a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5 5 1.8-5 1.8L12 16.6l-1.8-5-5-1.8 5-1.8L12 3z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></svg>
+  <span>轻点页面任意位置 · 让方块从指尖落下</span>
+</div>
+
+<!-- 小猫 -->
+<section class="cat-stage" id="catStage" aria-hidden="true">
+  <div class="cat-bubble" id="catBubble">喵～点一下试试看！</div>
+  <div class="cat-follow">
+    <div class="cat-squash" id="catSquash">
+      <svg id="catSvg" viewBox="0 0 420 420" role="img" aria-label="一只会跟着鼠标看、会眨眼、被点击时会弹跳的奶油橘小猫">
+        <defs>
+          <linearGradient id="furGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff8ee"/>
+            <stop offset=".55" stop-color="#ffeed8"/>
+            <stop offset="1" stop-color="#ffddb9"/>
+          </linearGradient>
+          <filter id="softBlur" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="7"/>
+          </filter>
+          <clipPath id="headClip">
+            <path d="M 210 66 C 286 66 334 116 334 174 C 334 230 282 258 210 258 C 138 258 86 230 86 174 C 86 116 134 66 210 66 Z"/>
+          </clipPath>
+        </defs>
+
+        <!-- 地面柔影 -->
+        <ellipse cx="210" cy="396" rx="136" ry="15" fill="#07051a" opacity=".5" filter="url(#softBlur)"/>
+
+        <g id="catLean">
+          <!-- 尾巴 -->
+          <g id="catTail">
+            <path d="M 300 356 C 350 372 388 342 374 298 C 366 270 334 266 326 292" fill="none" stroke="#3b2a35" stroke-width="44" stroke-linecap="round"/>
+            <path d="M 300 356 C 350 372 388 342 374 298 C 366 270 334 266 326 292" fill="none" stroke="#f7c98e" stroke-width="32" stroke-linecap="round"/>
+            <path d="M 342 352 C 360 346 372 336 378 322" fill="none" stroke="#e9a35e" stroke-width="8" stroke-linecap="round" opacity=".85"/>
+            <path d="M 332 287 C 342 278 354 275 364 280" fill="none" stroke="#e9a35e" stroke-width="8" stroke-linecap="round" opacity=".85"/>
+          </g>
+
+          <!-- 身体 -->
+          <path d="M 210 188 C 150 188 122 242 118 304 C 114 352 150 384 210 384 C 270 384 306 352 302 304 C 298 242 270 188 210 188 Z" fill="url(#furGrad)" stroke="#3b2a35" stroke-width="6.5" stroke-linejoin="round"/>
+          <!-- 肚皮 -->
+          <ellipse cx="210" cy="322" rx="60" ry="54" fill="#fffaf2" opacity=".85"/>
+          <!-- 身侧橘色花斑 -->
+          <path d="M 126 274 C 144 290 150 326 134 352 C 122 326 118 296 126 274 Z" fill="#f6b26b" opacity=".85"/>
+
+          <!-- 前爪 -->
+          <g fill="url(#furGrad)" stroke="#3b2a35" stroke-width="5.5">
+            <ellipse cx="164" cy="376" rx="34" ry="21"/>
+            <ellipse cx="256" cy="376" rx="34" ry="21"/>
+          </g>
+          <g stroke="#c99164" stroke-width="3.2" stroke-linecap="round" opacity=".8">
+            <path d="M 155 382 L 155 389"/><path d="M 168 384 L 168 391"/>
+            <path d="M 265 382 L 265 389"/><path d="M 252 384 L 252 391"/>
+          </g>
+
+          <!-- 项圈 -->
+          <path d="M 138 243 Q 210 299 282 243" fill="none" stroke="#3b2a35" stroke-width="22" stroke-linecap="round"/>
+          <path d="M 138 243 Q 210 299 282 243" fill="none" stroke="#ff79a3" stroke-width="12.5" stroke-linecap="round"/>
+
+          <!-- 头部（会跟着鼠标轻微倾斜、平移） -->
+          <g id="catHead">
+            <!-- 耳朵 -->
+            <path d="M 96 140 Q 74 94 82 40 Q 86 22 104 28 Q 142 40 190 78 L 190 110 Z" fill="url(#furGrad)" stroke="#3b2a35" stroke-width="6.5" stroke-linejoin="round"/>
+            <path d="M 324 140 Q 346 94 338 40 Q 334 22 316 28 Q 278 40 230 78 L 230 110 Z" fill="url(#furGrad)" stroke="#3b2a35" stroke-width="6.5" stroke-linejoin="round"/>
+            <path d="M 108 122 Q 94 90 98 56 Q 124 62 160 84 Z" fill="#ffb0c8"/>
+            <path d="M 312 122 Q 326 90 322 56 Q 296 62 260 84 Z" fill="#ffb0c8"/>
+
+            <!-- 头 -->
+            <path d="M 210 66 C 286 66 334 116 334 174 C 334 230 282 258 210 258 C 138 258 86 230 86 174 C 86 116 134 66 210 66 Z" fill="url(#furGrad)" stroke="#3b2a35" stroke-width="6.5" stroke-linejoin="round"/>
+
+            <!-- 三花花斑与额头小条纹 -->
+            <g clip-path="url(#headClip)">
+              <path d="M 76 142 C 92 86 148 58 206 64 C 182 82 156 104 142 144 C 122 144 96 143 76 142 Z" fill="#f6b26b"/>
+              <path d="M 268 64 C 306 72 334 98 342 144 C 318 132 298 128 272 128 C 270 106 270 84 268 64 Z" fill="#f2a45f" opacity=".9"/>
+              <path d="M 204 72 Q 206 90 211 102" fill="none" stroke="#e8944a" stroke-width="7" stroke-linecap="round"/>
+              <path d="M 222 74 Q 223 90 218 102" fill="none" stroke="#e8944a" stroke-width="6" stroke-linecap="round" opacity=".85"/>
+            </g>
+
+            <!-- 胡须 -->
+            <g fill="none" stroke="#5c4453" stroke-width="3.2" stroke-linecap="round" opacity=".62">
+              <path d="M 122 184 Q 90 174 56 170"/>
+              <path d="M 122 196 Q 86 198 50 196"/>
+              <path d="M 124 208 Q 92 220 64 228"/>
+              <path d="M 298 184 Q 330 174 364 170"/>
+              <path d="M 298 196 Q 334 198 370 196"/>
+              <path d="M 296 208 Q 328 220 356 228"/>
+            </g>
+
+            <!-- 腮红 -->
+            <ellipse cx="126" cy="200" rx="15" ry="8.5" fill="#ff8fae" opacity=".5"/>
+            <ellipse cx="294" cy="200" rx="15" ry="8.5" fill="#ff8fae" opacity=".5"/>
+
+            <!-- 睁开的眼睛（眨眼时整体压扁，同时显示下面的闭眼弧线） -->
+            <g id="eyeOpenL">
+              <ellipse cx="157" cy="164" rx="36" ry="38" fill="#fffdf7" stroke="#3b2a35" stroke-width="6"/>
+              <g id="pupilL">
+                <circle cx="157" cy="166" r="18.5" fill="#2e2333"/>
+                <circle cx="150.5" cy="158.5" r="6.4" fill="#ffffff"/>
+                <circle cx="165" cy="174" r="3" fill="#ffffff" opacity=".85"/>
+              </g>
+            </g>
+            <g id="eyeOpenR">
+              <ellipse cx="263" cy="164" rx="36" ry="38" fill="#fffdf7" stroke="#3b2a35" stroke-width="6"/>
+              <g id="pupilR">
+                <circle cx="263" cy="166" r="18.5" fill="#2e2333"/>
+                <circle cx="256.5" cy="158.5" r="6.4" fill="#ffffff"/>
+                <circle cx="271" cy="174" r="3" fill="#ffffff" opacity=".85"/>
+              </g>
+            </g>
+
+            <!-- 闭眼弧线 -->
+            <g id="closedL" style="opacity:0">
+              <path d="M 127 164 Q 157 185 187 164" fill="none" stroke="#3b2a35" stroke-width="6.5" stroke-linecap="round"/>
+            </g>
+            <g id="closedR" style="opacity:0">
+              <path d="M 233 164 Q 263 185 293 164" fill="none" stroke="#3b2a35" stroke-width="6.5" stroke-linecap="round"/>
+            </g>
+
+            <!-- 鼻子、嘴巴、小舌头 -->
+            <path d="M 198 194 Q 210 187 222 194 Q 218 205 210 210 Q 202 205 198 194 Z" fill="#ff8fae" stroke="#3b2a35" stroke-width="3.4" stroke-linejoin="round"/>
+            <g fill="none" stroke="#3b2a35" stroke-width="4" stroke-linecap="round">
+              <path d="M 210 210 Q 204 222 189 215"/>
+              <path d="M 210 210 Q 216 222 231 215"/>
+            </g>
+            <path id="catTongue" d="M 200 216 Q 210 236 220 216 Q 210 211 200 216 Z" fill="#ff7ba1" stroke="#3b2a35" stroke-width="2.6" stroke-linejoin="round"/>
+          </g>
+
+          <!-- 小铃铛 -->
+          <g id="catBell">
+            <circle cx="210" cy="281" r="13.5" fill="#ffd166" stroke="#3b2a35" stroke-width="4.2"/>
+            <circle cx="205.5" cy="276.5" r="3.4" fill="#fff7d6" opacity=".9"/>
+            <path d="M 204 286 H 216" stroke="#9c6b1a" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="210" cy="289.2" r="2.4" fill="#9c6b1a"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- 左下角操作提示（桌面端显示） -->
+<aside class="hints" aria-hidden="true">
+  <div class="hint-row"><i class="hint-dot"></i><span>点击任意位置，方块从对应横向位置落下</span></div>
+  <div class="hint-row"><i class="hint-dot"></i><span>方块落地会像软糖一样滑落堆平，满行自动消除</span></div>
+  <div class="hint-row hint-keys"><kbd>空格</kbd><span>再投一块</span><kbd>R</kbd><span>清空重玩</span></div>
+</aside>
+
+<!-- 特效浮层 -->
+<div class="float-layer" id="floatLayer" aria-hidden="true"></div>
+<div class="ripple-layer" id="rippleLayer" aria-hidden="true"></div>
+<div class="sr-only" id="live" aria-live="polite"></div>
+
+<script src="js/game.js"></script>
+</body>
+</html>

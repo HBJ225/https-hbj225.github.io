@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" role="img" aria-label="黄炳杰的卡通头像插画">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset=".55" stop-color="#2563eb"/>
+      <stop offset="1" stop-color="#0b2a5b"/>
+    </linearGradient>
+    <linearGradient id="hoodie" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#24466e"/>
+      <stop offset="1" stop-color="#0d1f35"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".3" cy=".25" r=".85">
+      <stop offset="0" stop-color="#fff" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="clip"><circle cx="180" cy="180" r="176"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect width="360" height="360" fill="url(#bg)"/>
+    <circle cx="70" cy="60" r="130" fill="url(#glow)"/>
+    <!-- 气泡 -->
+    <circle cx="60" cy="118" r="10" fill="#fff" opacity=".18"/>
+    <circle cx="300" cy="86" r="16" fill="#fff" opacity=".12"/>
+    <circle cx="318" cy="142" r="6" fill="#fff" opacity=".25"/>
+    <circle cx="280" cy="52" r="4" fill="#fff" opacity=".4"/>
+    <circle cx="46" cy="204" r="5" fill="#fff" opacity=".22"/>
+    <circle cx="322" cy="214" r="4" fill="#fff" opacity=".28"/>
+    <!-- 背景海浪 -->
+    <path d="M0 304 C 60 274 110 324 180 304 C 240 286 300 314 360 290 L360 360 L0 360 Z" fill="#ffffff" opacity=".08"/>
+    <!-- 身体 / 连帽衫 -->
+    <path d="M28 360 C 40 300 96 262 152 252 L208 252 C 264 262 320 300 332 360 Z" fill="url(#hoodie)"/>
+    <!-- 衣领 -->
+    <path d="M116 268 C 138 300 160 314 180 324 C 200 314 222 300 244 268 C 230 288 206 302 180 306 C 154 302 130 288 116 268 Z" fill="#0a1829" opacity=".92"/>
+    <!-- 脖子 -->
+    <path d="M156 222 h48 v40 c0 16 -12 26 -24 26 s-24 -10 -24 -26 z" fill="#e7b08c"/>
+    <path d="M156 236 c12 14 36 14 48 0 v-14 h-48 z" fill="#d99a78" opacity=".55"/>
+    <!-- 耳朵 -->
+    <ellipse cx="101" cy="186" rx="13" ry="17" fill="#f0c19e"/>
+    <ellipse cx="259" cy="186" rx="13" ry="17" fill="#f0c19e"/>
+    <!-- 脸部 -->
+    <path d="M104 168 C 104 108 138 74 180 74 C 222 74 256 108 256 168 C 256 224 224 258 180 258 C 136 258 104 224 104 168 Z" fill="#f6d0b0"/>
+    <ellipse cx="128" cy="206" rx="12" ry="7" fill="#f39a8b" opacity=".35"/>
+    <ellipse cx="232" cy="206" rx="12" ry="7" fill="#f39a8b" opacity=".35"/>
+    <!-- 头发 -->
+    <path d="M98 172 C 92 118 116 62 182 58 C 246 54 270 116 262 172 C 258 148 250 132 236 122 C 216 136 186 142 158 138 C 140 136 128 128 120 118 C 110 132 102 150 98 172 Z" fill="#151b2b"/>
+    <path d="M128 102 C 150 76 210 72 236 98 C 210 88 170 90 128 102 Z" fill="#2b3654" opacity=".8"/>
+    <!-- 眉毛 -->
+    <path d="M124 160 Q142 150 162 156" stroke="#1b2433" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M198 156 Q218 150 236 160" stroke="#1b2433" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <!-- 眼睛 -->
+    <ellipse cx="145" cy="186" rx="6.5" ry="7.5" fill="#1b2433"/>
+    <ellipse cx="215" cy="186" rx="6.5" ry="7.5" fill="#1b2433"/>
+    <circle cx="147" cy="183" r="2" fill="#fff"/>
+    <circle cx="217" cy="183" r="2" fill="#fff"/>
+    <!-- 眼镜 -->
+    <rect x="112" y="166" width="62" height="42" rx="16" fill="#ffffff" fill-opacity=".10" stroke="#22304a" stroke-width="6"/>
+    <rect x="186" y="166" width="62" height="42" rx="16" fill="#ffffff" fill-opacity=".10" stroke="#22304a" stroke-width="6"/>
+    <path d="M174 182 Q180 176 186 182" stroke="#22304a" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M112 180 L101 174 M248 180 L259 174" stroke="#22304a" stroke-width="6" stroke-linecap="round"/>
+    <!-- 鼻子与微笑 -->
+    <path d="M182 196 Q176 210 186 212" stroke="#d49470" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M158 222 Q180 240 202 222" stroke="#9c5540" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <!-- 帽绳 -->
+    <path d="M166 300 C 166 322 162 334 158 346" stroke="#5b7ea6" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M194 300 C 194 322 198 334 202 346" stroke="#5b7ea6" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <circle cx="158" cy="346" r="6" fill="#8fb6e0"/>
+    <circle cx="202" cy="346" r="6" fill="#8fb6e0"/>
+  </g>
+  <circle cx="180" cy="180" r="176" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="6"/>
+</svg>
