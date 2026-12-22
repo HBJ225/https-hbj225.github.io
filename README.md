@@ -2,10 +2,9 @@
 
 > 信息工程学院《Web 前端开发》课程期末作业 —— 个人简历网站（纯 HTML5 + CSS3 + 原生 JavaScript，零第三方依赖、零构建、可离线运行）。
 
-- 在线地址（GitHub Pages）：<https://hbj225.github.io/>
-- 备用地址（Surge 镜像）：<https://hbj-resume-2026.surge.sh>
-- 在线简历二维码：`assets/qr-online.png` / `assets/qr-online.svg`（内容即 GitHub Pages 地址）
-- GitHub 上传代码包：`hbj225.github.io.zip`（2026-12-22 重新打包，含 7 个项目作品与 3 个可在线游玩的互动作品；根目录直接上传，不含 CNAME、截图与临时脚本）
+- 最新版在线地址：<https://hbj225.github.io/https-hbj225.github.io/>
+- 在线简历二维码：`assets/qr-online.png` / `assets/qr-online.svg`（内容即最新版线上地址 `https://hbj225.github.io/https-hbj225.github.io/`）
+- 网站代码包：`hbj225.github.io.zip`（2026-12-22 重新打包，含 7 个项目作品与 3 个可在线游玩的互动作品；根目录直接上传，不含 CNAME、截图与临时脚本）
 - 运行截图：`screenshots/` 共 18 张（本代码包不含截图）
 
 ---
@@ -15,7 +14,7 @@
 1. 解压压缩包，双击 **`index.html`**，用 Chrome / Edge（90 及以上）打开即可。
 2. 无需安装依赖、无需服务器，断网也能正常打开（头像、样式、脚本、图标都是本地文件）。
 3. 桌面端按 1440×900 设计，同时适配平板和手机（1080 / 900 / 640 三档断点），手机上点右上角「☰」展开导航。
-4. 线上主站托管在 GitHub Pages（<https://hbj225.github.io/>），Surge 公共 CDN 保留同一份镜像；电脑和手机都能访问。页面底部「联系我」里也放了二维码。
+4. 最新版线上站托管在 GitHub Pages（<https://hbj225.github.io/https-hbj225.github.io/>），电脑和手机都能访问；页面底部「联系我」里也放了指向最新版的二维码。说明：这是仓库 `HBJ225/https-hbj225.github.io` 的 Pages 地址；根域 <https://hbj225.github.io/> 仍是早期版本，如需使用不带后缀的根域，请把 `hbj225.github.io.zip` 解压上传到原根仓库 `HBJ225/hbj225.github.io`，再更新二维码指向根域。
 
 ### 目录结构
 
@@ -229,13 +228,13 @@ hbj225.github.io/
 
 | 项目 | 内容 |
 | --- | --- |
-| 在线地址（主站） | <https://hbj225.github.io/> |
-| 托管平台 | GitHub Pages（公开仓库 `HBJ225/hbj225.github.io`，`main` 分支根目录，免费自动 HTTPS） |
-| 更新发布 | 在仓库页 `Add file → Upload files` 上传本站文件并 `Commit changes`，或在本地 `git push` 到 `main`；等待 GitHub Pages 自动构建（通常 1–3 分钟） |
-| GitHub 上传压缩包 | `hbj225.github.io.zip`（2026-12-22 重新打包）：解压后根目录里就是 `index.html`、`css/`、`js/`、`assets/`（含三张作品封面）、`game/`（含 `naruto/index.html` 与 `calculator/index.html`）、`docs/`、`.nojekyll`、`README.md`，直接拖进仓库上传即可 |
-| 访问二维码 | `assets/qr-online.png`（720×720，纠错等级 H）、`assets/qr-online.svg`（矢量）、`docs/` 有副本；根目录另有 `hbj225.github.io-二维码.png` |
-| 二维码内容 | `https://hbj225.github.io/`（用 jsQR 解码核对过） |
-| 备用地址（镜像） | <https://hbj-resume-2026.surge.sh>（Surge 公共 CDN；在本目录执行 `surge ./ hbj-resume-2026.surge.sh` 更新） |
+| 最新版在线地址 | <https://hbj225.github.io/https-hbj225.github.io/> |
+| 托管平台 | GitHub Pages（仓库 `HBJ225/https-hbj225.github.io`，`main` 分支根目录发布；免费 HTTPS） |
+| 更新发布 | 把 `hbj225.github.io.zip` 解压后的运行文件上传到该仓库根目录并 Commit，等待 Pages 自动部署；网页、二维码和链接都指向该 GitHub Pages 最新版地址 |
+| GitHub 上传压缩包 | `hbj225.github.io.zip`（2026-12-22 重新打包）：解压后根目录里就是 `index.html`、`css/`、`js/`、`assets/`（含三张作品封面）、`game/`（含 `naruto/index.html` 与 `calculator/index.html`）、`docs/`、`.nojekyll`、`README.md`。当前最新版 Pages 来自仓库 `HBJ225/https-hbj225.github.io`；更新该仓库根目录即可同步最新版。若想让根域 `hbj225.github.io` 显示最新版，请上传到原根仓库 `HBJ225/hbj225.github.io` |
+| 访问二维码 | `assets/qr-online.png`（720×720，纠错等级 H）、`assets/qr-online.svg`（矢量）、`docs/` 有副本；根目录另有 `个人简历二维码.png` / `.svg` 与 `最新版在线简历二维码.png` 同内容副本 |
+| 二维码内容 | `https://hbj225.github.io/https-hbj225.github.io/`（已用 jsQR 原尺寸和缩小后解码核对） |
+| 根域 GitHub 地址 | <https://hbj225.github.io/>（原根仓库 `HBJ225/hbj225.github.io`，目前仍是早期版本；上传新包后可切换为根域短地址） |
 | 运行截图 | `screenshots/` 共 18 张（01–18，含新版项目区；代码包不含截图，如需网上展示保留本地即可） |
 | GitHub 包不含 | `CNAME`、`.surgeignore`、`.surge/`、`screenshots/` 与压缩包（避免 GitHub Pages 域名冲突与控制体积） |
 
